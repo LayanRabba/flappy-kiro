@@ -28,7 +28,7 @@ Source of truth: `.kiro/specs/flappy-kiro/` (requirements.md, design.md, tasks.m
 
 - Get the 2D context once. Set `imageSmoothingEnabled = false` for crisp pixel art, and set it again if the canvas is resized.
 - Clear and redraw the whole scene every frame. Draw back to front: background, Clouds, Pipes, Ghost, Score or overlay text.
-- Draw the Ghost sprite at full size. Pipes, Clouds and background are made of rectangles (blocky pixel shapes).
+- Draw the pre-scaled Ghost sprite at its native size (it is scaled once on load to `GHOST_WIDTH`, 48 px). Pipes, Clouds and background are made of rectangles (blocky pixel shapes).
 - Use a pixel-style font with a monospace fallback for Score, hints and the game over overlay.
 - Keep `save()` and `restore()` calls balanced. Reset any changed context state (alpha, fill style, font) after use.
 - Rendering never changes game state.
@@ -62,6 +62,8 @@ Source of truth: `.kiro/specs/flappy-kiro/` (requirements.md, design.md, tasks.m
 - Compute the Hitbox in world coordinates from `ghost.x`, `ghost.y` and the offsets each time it is checked.
 - Check each Pipe's top part (`0..gapY`) and bottom part (`gapY+gapH..ground`), then the ground and top-of-screen bounds.
 - Scoring uses a `passed` flag per Pipe, set once when the Ghost's x passes the Pipe's right edge.
+- Pipe caps are part of the collision shape.
+- Repeat keydown events from a held space key are ignored (Req 1.7).
 - Clouds are decorative and are never part of collision or scoring.
 - Generated gaps must stay on screen and within a max delta of the previous gap, derived from flap strength, gravity, Pipe speed and spawn spacing, so every gap is reachable.
 
@@ -71,7 +73,7 @@ Source of truth: `.kiro/specs/flappy-kiro/` (requirements.md, design.md, tasks.m
 - Remove Pipes once they leave the left edge. Keep Cloud count small and recycle Clouds instead of creating new ones.
 - Avoid per-frame allocations in hot paths (no new arrays or objects each frame where a reused one works). Iterate with plain `for` loops.
 - Load assets once at startup. Never create `Image` or `Audio` objects inside the loop.
-- Skip off-screen drawing where it is cheap to do so. Do not add optimizations beyond this (no offscreen canvases or object pools) unless there is a measured problem.
+- Skip off-screen drawing where it is cheap to do so. Do not add optimizations beyond this (no object pools, no other offscreen canvases) unless there is a measured problem. Documented exception: the one-time offscreen pre-scale of the Ghost sprite on load (see design.md).
 - Out of scope per workshop rules: touch and mobile input, resizing and high-DPI scaling, pausing on tab switch, input debouncing.
 
 ## Asset and audio handling
@@ -85,7 +87,7 @@ Source of truth: `.kiro/specs/flappy-kiro/` (requirements.md, design.md, tasks.m
 
 ## Manual browser verification
 
-- No tests and no `tests/` folder. Do not add placeholder tests.
+- Run `node --test` for the pure logic in `app/logic.js` (tests in `tests/`), then check rendering, audio and input feel manually in the browser. No placeholder tests.
 - Serve with `python3 -m http.server 8081` from the repo root and open `/app/index.html`. Never touch port 8080.
 - Walk through the checklist in the Testing Strategy section of `design.md`: ready state, first input starts and flaps, no page scroll, flap sound, consistent speed across refresh rates and after switching tabs, Pipe scrolling and removal, reachable gaps over a long run, Cloud behavior, Score, hitbox fairness, game over screen and restart.
 - Check the browser console for errors after each run.

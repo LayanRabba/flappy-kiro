@@ -9,7 +9,7 @@ Flappy Kiro is a retro, browser-based endless scroller. The player guides a ghos
 - **Game**: The Flappy Kiro application running in a browser, served from app/index.html.
 - **Ghost**: The player character, drawn with app/assets/ghosty.png.
 - **Hitbox**: The rectangle used for Ghost collision, fitted to the visible sprite and slightly smaller than the image bounds.
-- **Pipe**: An obstacle pair with a gap that the Ghost must pass through.
+- **Pipe**: An obstacle pair with a gap that the Ghost must pass through. Each Pipe part has a body and a slightly wider cap at the gap edge. Both count for collisions.
 - **Cloud**: A decorative background shape that does not affect collisions or Score.
 - **Score**: The number of Pipes the Ghost has passed in the current round.
 - **Ready State**: The state before a round begins, in which the Game waits for the first player input.
@@ -29,6 +29,7 @@ Flappy Kiro is a retro, browser-based endless scroller. The player guides a ghos
 4. WHEN the player presses the space key or clicks the canvas during a Round, THE Game SHALL move the Ghost upward and play app/assets/jump.wav.
 5. WHEN the player presses the space key, THE Game SHALL prevent the browser's default scrolling.
 6. THE Game SHALL advance Ghost movement and Pipe scrolling by the elapsed time between frames, so that speeds are consistent across display refresh rates.
+7. WHILE the space key is held down, THE Game SHALL ignore the repeated key events, so that one press gives one flap.
 
 ### Requirement 2: Endless Pipes
 
@@ -88,3 +89,17 @@ Flappy Kiro is a retro, browser-based endless scroller. The player guides a ghos
 1. WHEN the Game loads or the Game enters the Ready State, THE Game SHALL place Clouds at new random positions and random sizes.
 2. WHILE a Round is in progress, THE Game SHALL scroll Clouds from right to left at a speed lower than the Pipe scroll speed.
 3. WHEN a Cloud has fully left the left edge of the screen, THE Game SHALL place that Cloud just beyond the right edge with a new random vertical position and a new random size.
+4. THE Game SHALL show exactly 3 Clouds.
+5. THE Game SHALL keep at least a minimum distance between any two Clouds when they are placed on load, on entering the Ready State and when recycled, so that Clouds do not overlap or cluster.
+
+### Requirement 8: Readability and Branding
+
+**User Story:** As a player, I want a clean, readable retro screen, so that I can read the title, score and results at a glance.
+
+#### Acceptance Criteria
+
+1. THE Game SHALL draw the sky as a smooth, light blue vertical gradient instead of horizontal stripes.
+2. THE Game SHALL draw all text in a retro arcade pixel font (Press Start 2P, loaded from Google Fonts), with a monospace fallback when the font is unavailable.
+3. WHILE the Game is in the Ready State, THE Game SHALL show the title "FLAPPY KIRO" above the start hint.
+4. WHEN a Round ends, THE Game SHALL draw the game over text on a semi-transparent dark panel.
+5. THE Game SHALL use a small favicon generated from app/assets/ghosty.png (app/assets/favicon.png), leaving the original sprite unchanged.

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Game state and logic validation",
+      "description": "After app/game.js or app/logic.js is saved, asks the agent for a quick logic review, and to skip when the edit did not touch logic. Report only.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)app/(game|logic)\\.js$",
+      "action": {
+        "type": "agent",
+        "prompt": "If the edit you just saved did not touch state transitions, endRound(), reset(), physics constants, scoring or collision code, reply only \"no logic change\" and do nothing else. Otherwise, review only the changed code (read-only) against .kiro/specs/flappy-kiro/design.md and .kiro/steering/game-mechanics-and-physics.md: states are exactly ready->playing->gameover->ready; endRound() runs once per round; reset() clears Pipes, resets the Ghost, sets score to 0, calls Cloud randomize() and keeps best; constants match the steering table; update(dt) only changes state and draw only reads it. Report findings as a short list with line numbers. Do NOT edit, create or delete any file. Do not commit."
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "JS syntax check",
+      "description": "Runs node --check on every app/*.js file whenever a JS file under app/ is saved. Read-only: writes no files, does not commit.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)app/.*\\.js$",
+      "action": {
+        "type": "command",
+        "command": "for f in app/*.js; do node --check \"$f\" || exit 1; done"
+      },
+      "timeout": 30
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 - Plain HTML, CSS and JavaScript with the Canvas 2D API.
 - No framework, bundler, package manager or build step. The game must run directly from `app/index.html`.
-- No tests: `tests/` does not exist. Do not add placeholder tests. Verification is manual in the browser.
+- Dependency-free tests for pure logic live in `tests/`, run with `node --test` from the repo root (Node built-in runner, no packages). Do not add placeholder tests. Rendering, audio and input feel are verified manually in the browser.
 
 ## Commands
 
@@ -10,6 +10,12 @@ Serve from the repo root, then open `/app/index.html`:
 
 ```bash
 python3 -m http.server 8081
+```
+
+Run the tests from the repo root (do not pass a directory argument, it fails on Node 24):
+
+```bash
+node --test
 ```
 
 - Use port 8081 for any dev or web server. Never stop, kill or reuse anything on port 8080 (the Kiro IDE).

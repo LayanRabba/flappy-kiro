@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Post-task audit and docs sync",
+      "description": "After a spec task, one agent run does a report-only performance audit of app/game.js and a docs sync. Disabled by default: enable it from the Agent Hooks panel when you want it.",
+      "trigger": "PostTaskExec",
+      "enabled": false,
+      "action": {
+        "type": "agent",
+        "prompt": "If this task changed nothing under app/, README.md or .kiro/steering/, reply with one line and stop. Otherwise do two things. (1) Performance audit of app/game.js, report only, against the Performance optimization section of .kiro/steering/game-coding-standards.md: no per-frame allocations in hot paths, no Image or Audio created inside the loop, no setInterval or setTimeout for game timing, Pipes removed off-screen and Clouds recycled, sky gradient created once. Only report on code that exists. (2) Docs sync: compare app/ with README.md, .kiro/specs/flappy-kiro/*.md and .kiro/steering/*.md for mismatches in constants, file names, state names and behavior. Fix drift by editing ONLY README.md and .kiro/steering/*.md, with minimal edits. Specs (.kiro/specs/flappy-kiro/*.md) are report-only: NEVER edit them. Leave docs that describe not-yet-implemented work and note them. NEVER edit anything under app/. Do not create or delete files. Do not commit. Finish with a short list of audit findings (with line numbers) and doc mismatches, each marked fixed or reported only."
+      }
+    }
+  ]
+}
