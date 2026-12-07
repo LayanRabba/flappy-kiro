@@ -9,7 +9,12 @@ const C = {
   CLOUD_RESPAWN_OFFSET: 40, CLOUD_MIN_GAP: 48, CLOUD_MAX_TRIES: 30,
   PIPE_GAP_HEIGHT: 170, PIPE_SPACING: 240, MAX_GAP_DELTA: 140,
   PIPE_WIDTH: 64, PIPE_CAP_HEIGHT: 24, PIPE_CAP_OVERHANG: 4, GAP_EDGE_MARGIN: 60,
+  CLOUD_SPEED_FRACTION: 0.4, HITBOX_MARGIN: 6, GHOST_START_X: 120, GHOST_WIDTH: 48,
 };
+// Test-only (not in game.js; excluded from the drift test): px tolerance for spacing checks on
+// floating-point Cloud coordinates. Scrolling with `x -= speed * dt` can drift an exact minGap
+// placement by ~1e-14 px. Drawing rounds x to whole pixels, so this is invisible.
+C.SPACING_EPSILON = 1e-6;
 C.GROUND_Y = C.CANVAS_HEIGHT - C.GROUND_HEIGHT;
 
 // Same option objects game.js passes to logic.js.

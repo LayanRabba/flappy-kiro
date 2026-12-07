@@ -36,17 +36,17 @@
   const GHOST_START_Y = 280; // px
   const GHOST_WIDTH = 48; // px; the sprite is pre-scaled once on load to this width
 
-  const COLOR_SKY_TOP = '#4fb3e8';
-  const COLOR_SKY_BOTTOM = '#d4eefa';
-  const COLOR_GROUND = '#ded895';
-  const COLOR_GROUND_TOP = '#73bf2e';
-  const COLOR_GROUND_DARK = '#c2b86a';
+  const COLOR_SKY_TOP = '#070b1f';
+  const COLOR_SKY_BOTTOM = '#1b2f5e';
+  const COLOR_GROUND = '#141b33';
+  const COLOR_GROUND_TOP = '#3d5a8c';
+  const COLOR_GROUND_DARK = '#0d1224';
   const COLOR_CLOUD = '#ffffff';
   const COLOR_CLOUD_SHADE = '#dcecef';
-  const COLOR_PIPE = '#73bf2e';
-  const COLOR_PIPE_LIGHT = '#9ce659';
-  const COLOR_PIPE_DARK = '#558022';
-  const COLOR_PIPE_OUTLINE = '#2d4a12';
+  const COLOR_PIPE = '#2f8fbf';
+  const COLOR_PIPE_LIGHT = '#8fdcf5';
+  const COLOR_PIPE_DARK = '#1f6489';
+  const COLOR_PIPE_OUTLINE = '#081c2c';
   const COLOR_TEXT = '#ffffff';
   const COLOR_TEXT_OUTLINE = '#000000';
   const COLOR_TITLE = '#ffd23f'; // warm yellow highlight for the title
@@ -64,9 +64,9 @@
   const FONT_SIZE_RESULT = 18; // px
   const FONT_SIZE_RESTART = 14; // px, "SPACE OR CLICK" = 196 px wide
   const SCORE_Y = 60; // px
-  const READY_TITLE_OFFSET_Y = -90; // px from canvas centre
-  const READY_HINT_MAIN_OFFSET_Y = 0; // px from canvas centre
-  const READY_HINT_SUB_OFFSET_Y = 36; // px from canvas centre
+  const READY_TITLE_OFFSET_Y = -90; // px from canvas centre; title (centre y 230) sits above the Ghost top at 280
+  const READY_HINT_MAIN_OFFSET_Y = 80; // px from canvas centre; hint (centre y 400) sits below the Ghost sprite, above the ground at 560
+  const READY_HINT_SUB_OFFSET_Y = 116; // px from canvas centre; second hint line (centre y 436), same reason
   const GAMEOVER_TITLE_OFFSET_Y = -70; // px from canvas centre
   const GAMEOVER_SCORE_OFFSET_Y = -20; // px from canvas centre
   const GAMEOVER_BEST_OFFSET_Y = 15; // px from canvas centre

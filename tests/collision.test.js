@@ -46,3 +46,24 @@ test('isOutOfBounds: top and ground', () => {
   assert.equal(L.isOutOfBounds(box(0, C.GROUND_Y - 10, 10, 10), C.GROUND_Y), false); // touching ground
   assert.equal(L.isOutOfBounds(box(0, C.GROUND_Y - 9, 10, 10), C.GROUND_Y), true);
 });
+
+// overlaps() uses strict inequalities, so shared edges do not count as a hit.
+test('gap edges: touching gapY / gapY + gapH is safe, 1px past is a hit', () => {
+  const bottomY = pipe.gapY + pipe.gapH; // 370
+  const hit = (b) => L.isCollidingWithPipe(b, pipe, C.PIPE_OPTS);
+  assert.equal(hit(box(210, pipe.gapY, 30, 30)), false); // box.y === gapY
+  assert.equal(hit(box(210, bottomY - 30, 30, 30)), false); // box.y + box.h === gapY + gapH
+  assert.equal(hit(box(210, pipe.gapY - 1, 30, 30)), true);
+  assert.equal(hit(box(210, bottomY - 29, 30, 30)), true);
+});
+
+test('bottom cap right overhang hits', () => {
+  assert.equal(L.isCollidingWithPipe(box(265, 375, 10, 10), pipe, C.PIPE_OPTS), true);
+});
+
+test('overhang columns inside the gap, away from both caps, do not hit', () => {
+  // Left column x 190..199 overlaps the cap's x range (196..) but not its y range.
+  assert.equal(L.isCollidingWithPipe(box(190, 260, 9, 10), pipe, C.PIPE_OPTS), false);
+  // Right column x 265..275 overlaps the cap's x range (..268) but not its y range.
+  assert.equal(L.isCollidingWithPipe(box(265, 260, 10, 10), pipe, C.PIPE_OPTS), false);
+});

@@ -4,9 +4,9 @@ Rendering rules (draw order, pixel-art, canvas state) are in `game-coding-standa
 
 ## Palette (constants in `app/game.js`)
 
-- Sky: `COLOR_SKY_TOP` `#4fb3e8` to `COLOR_SKY_BOTTOM` `#d4eefa`.
-- Ground: `#ded895`, top strip `#73bf2e`, shade `#c2b86a`.
-- Pipes: `#73bf2e`, light `#9ce659`, dark `#558022`, outline `#2d4a12`.
+- Sky: `COLOR_SKY_TOP` `#070b1f` to `COLOR_SKY_BOTTOM` `#1b2f5e` (midnight).
+- Ground: `COLOR_GROUND` `#141b33`, top strip `COLOR_GROUND_TOP` `#3d5a8c`, shade `COLOR_GROUND_DARK` `#0d1224`.
+- Pipes: `COLOR_PIPE` `#2f8fbf`, light `COLOR_PIPE_LIGHT` `#8fdcf5`, dark `COLOR_PIPE_DARK` `#1f6489`, outline `COLOR_PIPE_OUTLINE` `#081c2c`.
 - Clouds: `#ffffff`, shade `#dcecef`.
 - Text: white `#ffffff` with a black `#000000` outline.
 - Title (`COLOR_TITLE`): `#ffd23f`.
@@ -16,7 +16,7 @@ Rendering rules (draw order, pixel-art, canvas state) are in `game-coding-standa
 
 - The sky is a vertical gradient created once at startup and reused every frame. No horizontal stripes.
 - Exactly 3 Clouds (`CLOUD_COUNT`) drift at `CLOUD_SPEED_FRACTION` (0.4) of the Pipe speed.
-- Clouds keep at least `CLOUD_MIN_GAP` (48 px) of spacing on load, reset and recycle.
+- Clouds keep at least `CLOUD_MIN_GAP` (48 px) of spacing on load, reset and recycle (exact rule on load, reset and recycle; tests allow SPACING_EPSILON for float drift while scrolling).
 
 ## Text and screens
 

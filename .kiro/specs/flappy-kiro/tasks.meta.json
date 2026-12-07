@@ -499,6 +499,187 @@
         "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
         "timestamp": 1796679008417
       }
+    ],
+    "16.1 Sunset palette for sky, Pipes and ground": [
+      {
+        "executionId": "29476676-4350-472e-bfeb-b22c9694741b",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680488368
+      },
+      {
+        "executionId": "29476676-4350-472e-bfeb-b22c9694741b",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680516987
+      },
+      {
+        "executionId": "29476676-4350-472e-bfeb-b22c9694741b",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680688730
+      }
+    ],
+    "16.2 Move the ready-screen hint lines below the Ghost": [
+      {
+        "executionId": "29476676-4350-472e-bfeb-b22c9694741b",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680494923
+      },
+      {
+        "executionId": "29476676-4350-472e-bfeb-b22c9694741b",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680698044
+      },
+      {
+        "executionId": "29476676-4350-472e-bfeb-b22c9694741b",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680777385
+      },
+      {
+        "executionId": "6ce05a0d-8e30-468b-88a8-86230feaae56",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680828916
+      }
+    ],
+    "17. Final checkpoint - Run all automated tests": [
+      {
+        "executionId": "29476676-4350-472e-bfeb-b22c9694741b",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680501230
+      },
+      {
+        "executionId": "6ce05a0d-8e30-468b-88a8-86230feaae56",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680947703
+      },
+      {
+        "executionId": "6ce05a0d-8e30-468b-88a8-86230feaae56",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680982969
+      }
+    ],
+    "16. Final visual theme": [
+      {
+        "executionId": "6ce05a0d-8e30-468b-88a8-86230feaae56",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680834268
+      }
+    ],
+    "18.1 Midnight palette for sky, Pipes and ground": [
+      {
+        "executionId": "6ce05a0d-8e30-468b-88a8-86230feaae56",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680876109
+      },
+      {
+        "executionId": "6ce05a0d-8e30-468b-88a8-86230feaae56",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680933595
+      }
+    ],
+    "18. Midnight theme": [
+      {
+        "executionId": "6ce05a0d-8e30-468b-88a8-86230feaae56",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796680938367
+      }
+    ],
+    "19.1 Add the constants drift test, the Cloud fallback and repeated recycle tests, the collision boundary cases, the moving-Pipe scoring test, and the deterministic flight-simulation reachability test in `tests/`. Do not change `app/`": [
+      {
+        "executionId": "ce611cc8-7cea-4731-b83d-4d7397d9c53a",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796683617090
+      },
+      {
+        "executionId": "ce611cc8-7cea-4731-b83d-4d7397d9c53a",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796683628907
+      },
+      {
+        "executionId": "ce611cc8-7cea-4731-b83d-4d7397d9c53a",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796683897971
+      }
+    ],
+    "19.2 Checkpoint: run `node --test` and the QA `check.sh`, and report the real results": [
+      {
+        "executionId": "ce611cc8-7cea-4731-b83d-4d7397d9c53a",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796683620768
+      },
+      {
+        "executionId": "ce611cc8-7cea-4731-b83d-4d7397d9c53a",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796683905105
+      },
+      {
+        "executionId": "ce611cc8-7cea-4731-b83d-4d7397d9c53a",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796683941702
+      }
+    ],
+    "19. Extend automated tests for code-review findings": [
+      {
+        "executionId": "ce611cc8-7cea-4731-b83d-4d7397d9c53a",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796683946086
+      }
+    ],
+    "20.1 Cloud spacing precision: remove the one-off recycle slack so all placement uses the exact `CLOUD_MIN_GAP` rule, add a documented `SPACING_EPSILON` to the tests, and scroll random and fallback layouts for many frames": [
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684357159
+      },
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684377642
+      },
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684538003
+      }
+    ],
+    "20.2 Gap reachability tests: near and far edge starts, 60 and 120 FPS, one shared controller, accurate names, and honest reporting of unreachable cases": [
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684362893
+      },
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684381526
+      },
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684542096
+      }
+    ],
+    "20.3 Checkpoint: run `node --test` and the QA `check.sh`, and report the real results": [
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684367559
+      },
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684549627
+      },
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684586039
+      }
+    ],
+    "20. Address code-review findings on Cloud spacing precision and gap reachability tests": [
+      {
+        "executionId": "bf009284-3b5f-4b1d-b187-3a58ffb1e688",
+        "chatSessionId": "sess_1acd3e23-3cb5-4668-87a4-5a8fae7aec8c",
+        "timestamp": 1796684590593
+      }
     ]
   }
 }

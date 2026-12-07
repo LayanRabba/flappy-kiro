@@ -104,6 +104,36 @@ Build the game in plain HTML, CSS and JavaScript (Canvas 2D, no build step) unde
 - [x] 15. Final checkpoint - Run tests and static checks
   - Run `node --test` and `node --check` and report the real results. Do not claim browser verification.
 
+- [x] 16. Final visual theme
+  - [x] 16.1 Sunset palette for sky, Pipes and ground
+    - Update the color constants in `app/game.js` only. Keep the Clouds white and keep 3 spaced Clouds unchanged
+    - Update `.kiro/steering/visual-and-audio-design.md` palette to match
+    - _Requirements: 8.1, 8.7_
+  - [x] 16.2 Move the ready-screen hint lines below the Ghost
+    - Change only the `READY_*` layout constants. Ghost start position and gameplay stay unchanged
+    - _Requirements: 8.3, 8.6_
+
+- [x] 17. Final checkpoint - Run all automated tests
+  - Run `node --test` and `bash .kiro/skills/flappy-kiro-qa/scripts/check.sh` and report the real results. Do not claim browser verification.
+
+- [x] 18. Midnight theme
+  - [x] 18.1 Midnight palette for sky, Pipes and ground
+    - Update only the color constants in `app/game.js`. Clouds stay white and the 3-Cloud spacing is unchanged
+    - Update the `.kiro/steering/visual-and-audio-design.md` palette to match
+    - _Requirements: 8.1, 8.7_
+
+- [x] 19. Extend automated tests for code-review findings
+  - [x] 19.1 Add the constants drift test, the Cloud fallback and repeated recycle tests, the collision boundary cases, the moving-Pipe scoring test, and the deterministic flight-simulation reachability test in `tests/`. Do not change `app/`
+    - _Requirements: 2.3, 3.1, 4.1, 4.2, 7.5_
+  - [x] 19.2 Checkpoint: run `node --test` and the QA `check.sh`, and report the real results
+
+- [x] 20. Address code-review findings on Cloud spacing precision and gap reachability tests
+  - [x] 20.1 Cloud spacing precision: remove the one-off recycle slack so all placement uses the exact `CLOUD_MIN_GAP` rule, add a documented `SPACING_EPSILON` to the tests, and scroll random and fallback layouts for many frames
+    - _Requirements: 7.1, 7.3, 7.5_
+  - [x] 20.2 Gap reachability tests: near and far edge starts, 60 and 120 FPS, one shared controller, accurate names, and honest reporting of unreachable cases
+    - _Requirements: 2.3_
+  - [x] 20.3 Checkpoint: run `node --test` and the QA `check.sh`, and report the real results
+
 ## Notes
 
 - Tuning values (gravity, flap strength, speeds, gap size, spacing, hitbox margin) are chosen during implementation.
@@ -131,7 +161,15 @@ Build the game in plain HTML, CSS and JavaScript (Canvas 2D, no build step) unde
     { "id": 14, "tasks": ["12.3"] },
     { "id": 15, "tasks": ["13.1", "14.1", "14.2"] },
     { "id": 16, "tasks": ["14.3"] },
-    { "id": 17, "tasks": ["15"] }
+    { "id": 17, "tasks": ["15"] },
+    { "id": 18, "tasks": ["16.1"] },
+    { "id": 19, "tasks": ["16.2"] },
+    { "id": 20, "tasks": ["18.1"] },
+    { "id": 21, "tasks": ["17"] },
+    { "id": 22, "tasks": ["19.1"] },
+    { "id": 23, "tasks": ["19.2"] },
+    { "id": 24, "tasks": ["20.1", "20.2"] },
+    { "id": 25, "tasks": ["20.3"] }
   ]
 }
 ```

@@ -98,8 +98,10 @@ Flappy Kiro is a retro, browser-based endless scroller. The player guides a ghos
 
 #### Acceptance Criteria
 
-1. THE Game SHALL draw the sky as a smooth, light blue vertical gradient instead of horizontal stripes.
+1. THE Game SHALL draw the sky as a smooth deep navy to dark blue midnight vertical gradient instead of horizontal stripes.
 2. THE Game SHALL draw all text in a retro arcade pixel font (Press Start 2P, loaded from Google Fonts), with a monospace fallback when the font is unavailable.
 3. WHILE the Game is in the Ready State, THE Game SHALL show the title "FLAPPY KIRO" above the start hint.
 4. WHEN a Round ends, THE Game SHALL draw the game over text on a semi-transparent dark panel.
 5. THE Game SHALL use a small favicon generated from app/assets/ghosty.png (app/assets/favicon.png), leaving the original sprite unchanged.
+6. WHILE the Game is in the Ready State, THE Game SHALL draw the title and start hint so that they do not overlap the Ghost.
+7. THE Game SHALL draw the Pipes and ground in colors that match the midnight palette, using cool tones that contrast clearly with the sky, and the Clouds in white.
