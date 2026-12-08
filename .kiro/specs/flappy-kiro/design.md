@@ -68,6 +68,17 @@ best:  number   // highest score this session, kept in memory only
 
 The workshop scope excludes asset and audio failure handling. The only guard is that `audio.play()` rejections (for example, browsers blocking audio before the first user gesture) are caught and ignored so they do not stop the game loop.
 
+## Deployment
+
+The game is hosted on AWS as a static site, defined with AWS CDK v2 (JavaScript) in a separate `infra/` package. The game in `app/` stays dependency-free: only `infra/` has a `package.json`, and its lockfile is committed.
+
+- One CloudFormation stack, `flappy-kiro-web`, in `us-east-1`.
+- A private S3 bucket (all public access blocked, S3-managed encryption, HTTPS-only bucket policy, bucket-owner-enforced ownership) holds the contents of `app/` only.
+- A CloudFront distribution serves the bucket through Origin Access Control, redirects HTTP to HTTPS, and uses `index.html` as the default root object. The default `*.cloudfront.net` domain and certificate are used, because the workshop account has no ACM or Route 53 permissions.
+- `BucketDeployment` uploads `app/`, prunes removed files, and invalidates `/*` in CloudFront on every deploy that changes a file. Objects get `Cache-Control: public, max-age=0, s-maxage=86400`, so CloudFront caches for a day until the next invalidation, while browsers revalidate and pick up a new version straight away.
+- Cleanup: the bucket uses `RemovalPolicy.DESTROY` with `autoDeleteObjects`, and both helper Lambda functions log to stack-owned log groups with `RemovalPolicy.DESTROY`, so `cdk destroy flappy-kiro-web` removes every resource the stack created. Only CDK's small staged asset files remain in the shared bootstrap bucket, which the workshop protects.
+- Never deploy, change or destroy the `kiro-ide-browser` or `cdk-bootstrap` stacks. Always name `flappy-kiro-web` explicitly, never `--all`.
+
 ## Testing Strategy
 
 Property-based testing does not apply. The game is mostly canvas rendering, input handling and audio playback, which are UI and side-effect behaviors with no meaningful "for all inputs" statements.

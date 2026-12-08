@@ -1,0 +1,23 @@
+{
+  "name": "flappy-kiro-infra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AWS CDK v2 app that hosts Flappy Kiro (the app/ folder) on a private S3 bucket behind CloudFront",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "cdk": "cdk",
+    "synth": "cdk synth flappy-kiro-web",
+    "diff": "cdk diff flappy-kiro-web --no-change-set",
+    "deploy": "cdk deploy flappy-kiro-web",
+    "destroy": "cdk destroy flappy-kiro-web"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.278.0",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": {
+    "aws-cdk": "2.1149.0"
+  }
+}

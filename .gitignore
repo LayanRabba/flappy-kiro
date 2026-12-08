@@ -32,6 +32,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 package-lock.json
+# The CDK infrastructure package pins its dependency tree, so commit its lockfile
+!infra/package-lock.json
+# AWS CDK synthesis output
+cdk.out/
 
 # Python
 __pycache__/

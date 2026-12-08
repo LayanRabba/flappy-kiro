@@ -134,6 +134,11 @@ Build the game in plain HTML, CSS and JavaScript (Canvas 2D, no build step) unde
     - _Requirements: 2.3_
   - [x] 20.3 Checkpoint: run `node --test` and the QA `check.sh`, and report the real results
 
+- [x] 21. AWS deployment infrastructure (CDK, S3 and CloudFront)
+  - [x] 21.1 Create the `infra/` CDK v2 package with the `flappy-kiro-web` stack described in the design's Deployment section. Do not change `app/`
+  - [x] 21.2 Update `.gitignore` (keep `infra/package-lock.json`, ignore `cdk.out/`), the steering docs and README
+  - [x] 21.3 Checkpoint: synthesize, run the IaC power's template validation and compliance checks, show `cdk diff`, and run `node --test`. Do not deploy
+
 ## Notes
 
 - Tuning values (gravity, flap strength, speeds, gap size, spacing, hitbox margin) are chosen during implementation.
@@ -169,7 +174,10 @@ Build the game in plain HTML, CSS and JavaScript (Canvas 2D, no build step) unde
     { "id": 22, "tasks": ["19.1"] },
     { "id": 23, "tasks": ["19.2"] },
     { "id": 24, "tasks": ["20.1", "20.2"] },
-    { "id": 25, "tasks": ["20.3"] }
+    { "id": 25, "tasks": ["20.3"] },
+    { "id": 26, "tasks": ["21.1"] },
+    { "id": 27, "tasks": ["21.2"] },
+    { "id": 28, "tasks": ["21.3"] }
   ]
 }
 ```
